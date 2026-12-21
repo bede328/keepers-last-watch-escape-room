@@ -198,7 +198,7 @@ function drawDesk(t) {
   if (S.drawerOpen) { box(492, dy + 5, 128, 15, '#2c1c10'); if (!has('driver')) line(516, dy + 12, 566, dy + 12, '#d9b23a', 5); }
   circ(556, dy + 26, 6, '#d9a441', '#8a6414', 2);
   if (!S.drawerOpen) drawPadlock(556, dy + 12, 0.62, false, '#d9c9a0');
-  txt(S.drawerOpen ? 'drawer open' : 'locked drawer', 556, 392, 12, 'rgba(240,225,190,0.75)', 'center', 400);
+  txt(S.drawerOpen ? 'drawer open' : 'locked drawer', 556, 386, 12, 'rgba(240,225,190,0.75)', 'center', 400);
   // teapot
   ctx.fillStyle = '#2b7fb8'; ctx.beginPath(); ctx.ellipse(500, 272, 30, 21, 0, 0, 7); ctx.fill();
   ctx.strokeStyle = '#1c5a86'; ctx.lineWidth = 3; ctx.stroke();
@@ -238,11 +238,11 @@ function drawVent() {
   if (S.ventOpen) {
     box(846, 294, 80, 66, '#0d141a');
     if (!has('iron')) drawKey(886, 328, 1.4, '#d7dde6');
-    txt('vent open', 886, 382, 12, 'rgba(240,225,190,0.75)', 'center', 400);
+    txt('vent open', 886, 380, 12, 'rgba(240,225,190,0.75)', 'center', 400);
   } else {
     for (let i = 0; i < 5; i++) box(848, 298 + i * 13, 76, 7, '#141f28');
     for (const [x, y] of [[846, 294], [926, 294], [846, 360], [926, 360]]) { circ(x, y, 5, '#c8ccd4', '#5a6672', 1.5); line(x - 3.5, y, x + 3.5, y, '#3d4a54', 2); }
-    txt('screwed vent', 886, 382, 12, 'rgba(240,225,190,0.75)', 'center', 400);
+    txt('screwed vent', 886, 380, 12, 'rgba(240,225,190,0.75)', 'center', 400);
   }
 }
 function drawDoor(now) {
@@ -328,9 +328,9 @@ function drawHUD(now) {
   const secs = Math.floor(((S.won || now) - S.start) / 1000);
   txt(`${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')} · ${S.moves} moves`, 1082, 17, 14, '#a9c2d4', 'center', 700, 'monospace');
   box(1178, 6, 88, 32, '#2b4356', '#d9a441', 2); txt('HINT  (H)', 1222, 23, 14, '#ffe9a8', 'center', 700, 'monospace');
-  // message strip
-  box(150, 396, 700, 30, 'rgba(10,18,28,0.88)', 'rgba(217,164,65,0.6)', 1.5);
-  txt(S.msg, 500, 412, 14.5, '#f4ead0');
+  // message strip (hidden under a close-up panel)
+  if (!S.overlay && !S.won) { box(150, 396, 700, 30, 'rgba(10,18,28,0.88)', 'rgba(217,164,65,0.6)', 1.5);
+  txt(S.msg, 500, 412, 14.5, '#f4ead0'); }
   drawInventory(now);
   if (S.hover && !S.overlay && !S.won) {
     const label = S.hover.label;
